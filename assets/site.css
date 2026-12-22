@@ -1,0 +1,82 @@
+/* saka.studio page styles. Colours, fonts and base type come from brand.css (a copy of the shared brand tokens:
+   ~/Arya/04_Business_Projects/SAKA Studio/Branding/tokens/saka.css). */
+html { scroll-behavior: smooth; }
+body.saka { padding-bottom: 76px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.saka .banner { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; max-width: none; background: #101322; color: #F6F4EE; border-top: 1px solid #2B2F4A; text-align: center; padding: 14px 16px; font-weight: 600; font-size: 15px; line-height: 1.4; }
+
+.top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 32px; padding: 24px 0; border-bottom: 1.5px solid var(--saka-ink); }
+.saka .logo { height: 40px; }
+.top nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; font-size: 16px; font-weight: 500; }
+.saka .top nav a, .saka footer a { color: var(--saka-ink); text-decoration: none; }
+.saka .top nav a:hover, .saka footer a:hover { color: var(--saka-blue); text-decoration: underline; }
+.saka .closed { display: inline-block; font-size: 14px; font-weight: 600; line-height: 1.3; padding: 9px 14px; border: 1.5px solid var(--saka-line); border-radius: var(--saka-radius); color: var(--saka-ink-2); background: var(--saka-sheet); }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 64px; align-items: center; padding: 88px 0 96px; }
+.hero > div { display: grid; gap: 28px; justify-items: start; }
+.hero svg.page { display: block; width: 100%; height: auto; }
+.page .sheet { fill: var(--saka-sheet); stroke: var(--saka-line); stroke-width: 1.5; }
+.page .t { fill: var(--saka-line); }
+.page .h { fill: var(--saka-ink); }
+.page .mark { fill: none; stroke: var(--saka-blue); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+
+section.band { padding: 88px 0; border-top: 1px solid var(--saka-line); }
+.stack { display: grid; gap: 40px; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 40px 64px; align-items: start; }
+.side { display: grid; gap: 20px; justify-items: start; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.saka .card { display: grid; gap: 12px; align-content: start; justify-items: start; padding: 28px 26px 30px; color: var(--saka-ink); text-decoration: none; }
+.saka .card p { color: var(--saka-ink-2); font-size: 16px; }
+.saka a.card:hover { border-color: var(--saka-blue); }
+.saka a.card:hover h3 { color: var(--saka-blue); }
+.phase { display: grid; gap: 10px; align-content: start; padding-top: 18px; border-top: 1.5px solid var(--saka-ink); }
+.phase p { color: var(--saka-ink-2); font-size: 16px; }
+.steps { list-style: none; margin: 0; padding: 0; }
+.steps li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px; padding: 26px 0; border-top: 1px solid var(--saka-line); }
+.steps li:first-child { border-top: 1.5px solid var(--saka-ink); }
+.steps .label { padding-top: 7px; color: var(--saka-blue); }
+.steps div { display: grid; gap: 8px; }
+.steps p { color: var(--saka-ink-2); }
+.ticks { list-style: none; margin: 0; padding: 0; }
+.ticks li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid var(--saka-line); font-size: 19px; line-height: 1.45; }
+.ticks li:first-child { border-top: 1.5px solid var(--saka-ink); }
+.ticks svg { width: 22px; height: 22px; margin-top: 3px; fill: none; stroke: var(--saka-blue); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+
+.saka .ready { background: #101322; color: #F6F4EE; padding: 96px 0; }
+.ready .wrap { display: grid; gap: 28px; justify-items: start; }
+.saka .ready .pencil { text-decoration-color: #6C82FF; }
+.saka .ready p { font-size: 20px; color: #C6C7D3; }
+.saka .ready p strong { color: #F6F4EE; }
+.saka .ready .closed { background: transparent; border-color: #4A4F70; color: #F6F4EE; }
+
+.faq details { border-top: 1px solid var(--saka-line); }
+.faq details:first-child { border-top: 1.5px solid var(--saka-ink); }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 24px; padding: 22px 0; font-weight: 700; font-size: 19px; line-height: 1.35; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--saka-blue); font-weight: 500; font-size: 26px; line-height: 1; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { padding: 0 40px 26px 0; color: var(--saka-ink-2); }
+
+.problem { padding: 88px 0 120px; display: grid; gap: 28px; justify-items: start; }
+footer { border-top: 1.5px solid var(--saka-ink); padding: 56px 0 40px; font-size: 16px; }
+.foot { display: grid; grid-template-columns: 2fr 1fr 1.5fr 1.5fr 1fr; gap: 40px 32px; }
+.foot > div { display: grid; gap: 10px; align-content: start; justify-items: start; }
+.foot p { color: var(--saka-ink-2); }
+.foot .label { margin-bottom: 4px; }
+.legal { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--saka-line); font-size: 14.5px; color: var(--saka-muted); }
+.legal span { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 48px; padding: 56px 0 64px; }
+  .hero svg.page { max-width: 440px; }
+  .split, .three { grid-template-columns: minmax(0, 1fr); }
+  .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot > div:first-child { grid-column: 1 / -1; }
+  section.band { padding: 60px 0; }
+  .saka .ready { padding: 72px 0; }
+}
+@media (max-width: 480px) {
+  .saka .logo { height: 34px; }
+  .foot { grid-template-columns: minmax(0, 1fr); }
+}
+.hero .pencil { white-space: nowrap; }

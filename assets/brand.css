@@ -1,0 +1,266 @@
+/* Shared brand tokens + base styles for SAKA Studio, Arya Wells and Vibing Code. v2.0, 2026-12-21.
+   (The --saka- prefix and the file name are only names: all three brands use this one file.)
+   Source of truth for colour and type. tokens.json mirrors the values.
+   Idea: a marked-up page. Paper, ink, a yellow highlighter (the logo), a blue pencil.
+
+   Fonts (Google Fonts, all free and also in Google Docs / Slides):
+   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+*/
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --saka-paper: #F6F4EE;       /* page background */
+  --saka-sheet: #FFFFFF;       /* cards, tables, inputs on paper */
+  --saka-paper-deep: #ECE9DF;  /* sunken areas, table headers, code */
+  --saka-line: #DCD8CC;        /* hairlines and borders */
+
+  /* Ink */
+  --saka-ink: #101322;         /* text, headings, the letters on the highlighter */
+  --saka-ink-2: #3D4054;       /* secondary text */
+  --saka-muted: #63667A;       /* labels, captions */
+
+  /* Highlighter: the lead colour. It IS the logo, so use it sparingly anywhere else. Same in light and dark. */
+  --saka-highlight: #FFE94A;
+  --saka-on-highlight: #101322;  /* text on yellow is always ink */
+
+  /* Blue pencil: the second colour */
+  --saka-blue: #1F3FE0;        /* links, buttons, pencil marks */
+  --saka-blue-deep: #1730B8;   /* hover and pressed */
+  --saka-blue-wash: #E6EAFC;   /* soft blue fill behind a callout */
+  --saka-on-blue: #FFFFFF;     /* text on blue */
+
+  /* Verdicts (teardown tags). Meaning, never decoration. "Add" uses blue. */
+  --saka-keep: #17703F;
+  --saka-cut: #B93025;
+  --saka-fix: #96560A;
+
+  /* Type */
+  --saka-font-sans: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --saka-font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --saka-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --saka-font-hand: "Caveat", "Bradley Hand", cursive;
+
+  --saka-text-display: 58px;
+  --saka-text-h1: 42px;
+  --saka-text-h2: 29px;
+  --saka-text-h3: 21px;
+  --saka-text-body: 17px;
+  --saka-text-small: 14px;
+  --saka-text-label: 12px;
+
+  /* Headline lettering: roomy, never tight */
+  --saka-head-weight: 700;
+  --saka-head-tracking: -0.005em;
+  --saka-head-leading: 1.17;
+
+  /* Space (4px base), shape */
+  --saka-space-1: 4px;
+  --saka-space-2: 8px;
+  --saka-space-3: 12px;
+  --saka-space-4: 16px;
+  --saka-space-6: 24px;
+  --saka-space-8: 32px;
+  --saka-space-12: 48px;
+  --saka-space-16: 64px;
+  --saka-space-24: 96px;
+  --saka-radius: 4px;          /* paper has near-square corners */
+  --saka-radius-tile: 22%;     /* app icon / avatar tile only */
+  --saka-measure: 65ch;        /* longest line of running text */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --saka-paper: #0E1020;
+    --saka-sheet: #171A2E;
+    --saka-paper-deep: #090A16;
+    --saka-line: #2B2F4A;
+    --saka-ink: #F2F0E9;
+    --saka-ink-2: #C6C7D3;
+    --saka-muted: #9A9DB2;
+    --saka-blue: #6C82FF;
+    --saka-blue-deep: #8E9FFF;
+    --saka-blue-wash: #1A1F4A;
+    --saka-on-blue: #0E1020;
+    --saka-highlight: #FFE94A;
+    --saka-on-highlight: #101322;
+    --saka-keep: #5CCB93;
+    --saka-cut: #FF8377;
+    --saka-fix: #F0B45A;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --saka-paper: #0E1020;
+  --saka-sheet: #171A2E;
+  --saka-paper-deep: #090A16;
+  --saka-line: #2B2F4A;
+  --saka-ink: #F2F0E9;
+  --saka-ink-2: #C6C7D3;
+  --saka-muted: #9A9DB2;
+  --saka-blue: #6C82FF;
+  --saka-blue-deep: #8E9FFF;
+  --saka-blue-wash: #1A1F4A;
+  --saka-on-blue: #0E1020;
+  --saka-highlight: #FFE94A;
+  --saka-on-highlight: #101322;
+  --saka-keep: #5CCB93;
+  --saka-cut: #FF8377;
+  --saka-fix: #F0B45A;
+}
+
+/* ---------- Base ---------- */
+.saka, .saka * { box-sizing: border-box; }
+.saka {
+  margin: 0;
+  background: var(--saka-paper);
+  color: var(--saka-ink);
+  font-family: var(--saka-font-sans);
+  font-size: var(--saka-text-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+.saka h1, .saka h2, .saka h3, .saka .display {
+  font-family: var(--saka-font-sans);
+  font-weight: var(--saka-head-weight);
+  line-height: var(--saka-head-leading);
+  letter-spacing: var(--saka-head-tracking);
+  margin: 0;
+  text-wrap: balance;
+}
+.saka .display { font-size: var(--saka-text-display); line-height: 1.15; }
+.saka h1 { font-size: var(--saka-text-h1); }
+.saka h2 { font-size: var(--saka-text-h2); line-height: 1.2; }
+.saka h3 { font-size: var(--saka-text-h3); line-height: 1.25; }
+/* A headline is one typeface. To stress words in it, underline them: <h1>Your funnel, <span class="pencil">marked up.</span></h1> */
+.saka h1 em, .saka h2 em, .saka .display em { font-style: normal; }
+
+/* The logo: paste logo/svg/<name>-inline.svg. The yellow and the first word never change; the second word follows the text colour. */
+.saka .logo { display: block; height: 34px; width: auto; color: var(--saka-ink); }
+.saka p { margin: 0; max-width: var(--saka-measure); }
+.saka a { color: var(--saka-blue); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.saka a:hover { color: var(--saka-blue-deep); }
+.saka :focus-visible { outline: 2px solid var(--saka-blue); outline-offset: 2px; }
+.saka .lede { font-size: 21px; line-height: 1.45; color: var(--saka-ink-2); }
+.saka .prose { font-family: var(--saka-font-serif); font-size: 19px; line-height: 1.6; }
+
+/* Label: small mono caps. For eyebrows, table heads, figure numbers. */
+.saka .label {
+  font-family: var(--saka-font-mono);
+  font-size: var(--saka-text-label);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--saka-muted);
+}
+.saka .num { font-family: var(--saka-font-mono); font-variant-numeric: tabular-nums; }
+
+/* ---------- The marks ---------- */
+/* Highlighter: the one thing to notice. At most once per page, and never next to the logo. */
+.saka mark, .saka .hl {
+  background: var(--saka-highlight);
+  color: var(--saka-on-highlight);
+  padding: 0.04em 0.18em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+/* Pencil underline */
+.saka .pencil {
+  text-decoration: underline;
+  text-decoration-color: var(--saka-blue);
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.2em;
+  text-decoration-skip-ink: auto;   /* the line breaks around the tails of g, y and p, so it never touches a letter */
+}
+/* Pencil strike: text that should be cut */
+.saka .strike { text-decoration: line-through; text-decoration-color: var(--saka-blue); text-decoration-thickness: 0.09em; }
+/* Margin note: handwriting, blue, short (six words or fewer) */
+.saka .note {
+  font-family: var(--saka-font-hand);
+  font-weight: 600;
+  font-size: 1.5em;
+  line-height: 1.05;
+  color: var(--saka-blue);
+  display: inline-block;
+  transform: rotate(-2.5deg);
+}
+/* Verdict tags */
+.saka .tag {
+  display: inline-block;
+  font-family: var(--saka-font-mono);
+  font-size: var(--saka-text-label);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 5px 8px 4px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+}
+.saka .tag-keep { color: var(--saka-keep); }
+.saka .tag-cut { color: var(--saka-cut); }
+.saka .tag-fix { color: var(--saka-fix); }
+.saka .tag-add { color: var(--saka-blue); }
+
+/* ---------- Components ---------- */
+.saka .btn {
+  display: inline-block;
+  font: 700 16px/1 var(--saka-font-sans);
+  letter-spacing: 0;
+  padding: 15px 22px;
+  border-radius: var(--saka-radius);
+  border: 1.5px solid var(--saka-blue);
+  background: var(--saka-blue);
+  color: var(--saka-on-blue);
+  text-decoration: none;
+  cursor: pointer;
+}
+.saka .btn:hover { background: var(--saka-blue-deep); border-color: var(--saka-blue-deep); color: var(--saka-on-blue); }
+.saka .btn-quiet { background: transparent; color: var(--saka-ink); border-color: var(--saka-ink); }
+.saka .btn-quiet:hover { background: var(--saka-ink); color: var(--saka-paper); border-color: var(--saka-ink); }
+
+.saka .card {
+  background: var(--saka-sheet);
+  border: 1px solid var(--saka-line);
+  border-radius: var(--saka-radius);
+  padding: var(--saka-space-6);
+}
+/* Number tile: a label and a number, nothing else. */
+.saka .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--saka-space-3); }
+.saka .tile {
+  background: var(--saka-sheet);
+  border: 1px solid var(--saka-line);
+  border-radius: var(--saka-radius);
+  padding: var(--saka-space-4);
+  display: flex; flex-direction: column; gap: var(--saka-space-2);
+}
+.saka .tile .n { font: 700 32px/1.1 var(--saka-font-sans); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.saka .tile.is-focus { border-color: var(--saka-blue); box-shadow: inset 0 0 0 1px var(--saka-blue); }
+
+.saka table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.saka th {
+  font: 500 var(--saka-text-label)/1.2 var(--saka-font-mono);
+  letter-spacing: 0.08em; text-transform: uppercase; text-align: left;
+  color: var(--saka-muted);
+  padding: 10px 12px; border-bottom: 1.5px solid var(--saka-ink);
+}
+.saka td { padding: 12px; border-bottom: 1px solid var(--saka-line); vertical-align: top; }
+.saka td.num, .saka th.num { text-align: right; font-family: var(--saka-font-mono); font-variant-numeric: tabular-nums; }
+
+.saka hr { border: 0; border-top: 1px solid var(--saka-line); margin: 0; }
+.saka .rule-ink { border-top: 1.5px solid var(--saka-ink); }
+
+@media (max-width: 640px) {
+  :root {
+    --saka-text-display: 38px;
+    --saka-text-h1: 32px;
+    --saka-text-h2: 25px;
+    --saka-text-body: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .saka * { transition: none !important; animation: none !important; }
+}
